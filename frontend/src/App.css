@@ -1,0 +1,807 @@
+/* ==========================================================
+   TRUST AI DASHBOARD
+   PART 1
+   Global + Layout + Sidebar + Navbar + Hero
+========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+:root{
+
+    --bg:#06070c;
+    --bg2:#0f172a;
+
+    --card:#111827;
+    --card2:#1e293b;
+
+    --primary:#ff3b5f;
+    --primary-dark:#b91c1c;
+
+    --blue:#2563eb;
+
+    --green:#22c55e;
+    --yellow:#f59e0b;
+    --red:#ef4444;
+
+    --text:#ffffff;
+    --muted:#94a3b8;
+
+    --border:rgba(255,255,255,.08);
+
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:"Inter",sans-serif;
+
+    color:white;
+
+    background:
+    radial-gradient(circle at top,
+    rgba(255,59,95,.14),
+    transparent 28%),
+
+    radial-gradient(circle at bottom right,
+    rgba(37,99,235,.08),
+    transparent 32%),
+
+    #05070d;
+
+    overflow-x:hidden;
+
+}
+
+/* ===========================
+Scrollbar
+=========================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#05070d;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#31394a;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#475569;
+}
+
+/* ===========================
+Layout
+=========================== */
+
+.layout{
+
+    display:flex;
+
+    min-height:100vh;
+
+}
+
+.main-content{
+
+    flex:1;
+
+    margin-left:250px;
+
+    padding:35px;
+
+}
+
+/* ===========================
+Sidebar
+=========================== */
+
+.sidebar{
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    width:250px;
+
+    height:100vh;
+
+    padding:35px 25px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    background:rgba(15,23,42,.82);
+
+    backdrop-filter:blur(22px);
+
+    border-right:1px solid rgba(255,255,255,.05);
+
+}
+
+/* Logo */
+
+.logo{
+
+    font-size:38px;
+
+    font-weight:700;
+
+    margin-bottom:8px;
+
+    letter-spacing:-1px;
+
+}
+
+.logo span{
+
+    color:var(--primary);
+
+}
+
+.logo-subtitle{
+
+    color:#6b7280;
+
+    font-size:15px;
+
+    line-height:1.5;
+
+    margin-bottom:45px;
+
+}
+
+/* Menu */
+
+.sidebar-menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+.menu-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:15px 18px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    color:#cbd5e1;
+
+    transition:.35s;
+
+    text-decoration:none;
+
+    font-weight:500;
+
+}
+
+.menu-item svg{
+
+    width:20px;
+
+    height:20px;
+
+}
+
+.menu-item:hover{
+
+    background:rgba(255,59,95,.10);
+
+    color:white;
+
+    transform:translateX(6px);
+
+}
+
+.menu-item.active{
+
+    background:linear-gradient(
+    90deg,
+    #ff3b5f,
+    #b91c1c);
+
+    color:white;
+
+    box-shadow:
+    0 10px 35px rgba(255,59,95,.25);
+
+}
+
+.logout{
+
+    margin-top:auto;
+
+    color:#ff6b6b;
+
+}
+
+/* ===========================
+Navbar
+=========================== */
+
+.navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:45px;
+
+}
+
+.navbar h2{
+
+    font-size:36px;
+
+    margin-bottom:8px;
+
+}
+
+.navbar p{
+
+    color:#94a3b8;
+
+}
+
+.navbar-right{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+/* Search */
+
+.search{
+
+    width:260px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(255,255,255,.06);
+
+    padding:13px 16px;
+
+    border-radius:15px;
+
+    transition:.3s;
+
+}
+
+.search:hover{
+
+    border-color:rgba(255,59,95,.25);
+
+}
+
+.search input{
+
+    width:100%;
+
+    background:none;
+
+    border:none;
+
+    outline:none;
+
+    color:white;
+
+}
+
+.search input::placeholder{
+
+    color:#64748b;
+
+}
+
+.icon{
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.icon:hover{
+
+    color:var(--primary);
+
+}
+
+/* Avatar */
+
+.avatar{
+
+    width:46px;
+
+    height:46px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:linear-gradient(
+    135deg,
+    #ff3b5f,
+    #fb7185);
+
+    font-weight:700;
+
+}
+
+/* ===========================
+Hero
+=========================== */
+
+.hero-section{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:45px;
+
+}
+
+.hero-tag{
+
+    color:#ff3b5f;
+
+    font-size:13px;
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+    margin-bottom:10px;
+
+}
+
+.hero-section h1{
+
+    font-size:52px;
+
+    line-height:1.1;
+
+    margin-bottom:12px;
+
+}
+
+.hero-subtitle{
+
+    max-width:700px;
+
+    color:#94a3b8;
+
+    line-height:1.7;
+
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:16px;
+
+}
+
+.primary-btn{
+
+    padding:14px 24px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+    90deg,
+    #ff3b5f,
+    #b91c1c);
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.primary-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 12px 35px rgba(255,59,95,.35);
+
+}
+
+.secondary-btn{
+
+    padding:14px 24px;
+
+    background:none;
+
+    color:white;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.secondary-btn:hover{
+
+    background:rgba(255,255,255,.05);
+
+}
+/* ==========================================================
+PART 2
+Cards + Supplier Form + Toolbar
+==========================================================*/
+
+/* ---------- Supplier Form ---------- */
+
+.form-container{
+
+background:rgba(17,24,39,.82);
+
+border:1px solid rgba(255,255,255,.06);
+
+backdrop-filter:blur(20px);
+
+border-radius:24px;
+
+padding:35px;
+
+margin-bottom:40px;
+
+box-shadow:
+0 15px 50px rgba(0,0,0,.35);
+
+}
+
+.form-container h2{
+
+font-size:28px;
+
+margin-bottom:30px;
+
+text-align:center;
+
+}
+
+.form-container form{
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:18px;
+
+}
+
+.form-container input{
+
+height:56px;
+
+padding:0 18px;
+
+background:#111827;
+
+border:1px solid rgba(255,255,255,.06);
+
+border-radius:14px;
+
+color:white;
+
+font-size:15px;
+
+transition:.3s;
+
+}
+
+.form-container input::placeholder{
+
+color:#64748b;
+
+}
+
+.form-container input:focus{
+
+outline:none;
+
+border-color:#ff3b5f;
+
+box-shadow:
+0 0 0 3px rgba(255,59,95,.15);
+
+}
+
+.form-container button{
+
+grid-column:span 2;
+
+height:58px;
+
+border:none;
+
+border-radius:14px;
+
+background:linear-gradient(
+90deg,
+#ff3b5f,
+#b91c1c);
+
+font-size:17px;
+
+font-weight:600;
+
+color:white;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.form-container button:hover{
+
+transform:translateY(-2px);
+
+box-shadow:
+0 12px 35px rgba(255,59,95,.35);
+
+}
+
+/* ---------- Dashboard Cards ---------- */
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(5,1fr);
+
+gap:22px;
+
+margin:35px 0;
+
+}
+
+.card{
+
+background:rgba(17,24,39,.82);
+
+border:1px solid rgba(255,255,255,.05);
+
+border-radius:22px;
+
+padding:24px;
+
+display:flex;
+
+align-items:center;
+
+gap:18px;
+
+transition:.35s;
+
+backdrop-filter:blur(20px);
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+border-color:rgba(255,59,95,.2);
+
+box-shadow:
+0 20px 45px rgba(255,59,95,.15);
+
+}
+
+.card-icon{
+
+width:62px;
+
+height:62px;
+
+border-radius:18px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+color:white;
+
+flex-shrink:0;
+
+}
+
+.card-info h4{
+
+font-size:14px;
+
+color:#94a3b8;
+
+margin-bottom:6px;
+
+font-weight:500;
+
+}
+
+.card-info h2{
+
+font-size:34px;
+
+font-weight:700;
+
+}
+
+/* ---------- Toolbar ---------- */
+
+.toolbar{
+
+display:flex;
+
+align-items:center;
+
+gap:18px;
+
+margin-top:35px;
+
+margin-bottom:20px;
+
+flex-wrap:wrap;
+
+}
+
+.search-box{
+
+flex:1;
+
+min-width:300px;
+
+height:55px;
+
+padding:0 18px;
+
+background:#111827;
+
+border:1px solid rgba(255,255,255,.05);
+
+border-radius:14px;
+
+color:white;
+
+}
+
+.search-box:focus{
+
+outline:none;
+
+border-color:#ff3b5f;
+
+}
+
+.filter-box{
+
+height:55px;
+
+padding:0 16px;
+
+background:#111827;
+
+border:1px solid rgba(255,255,255,.05);
+
+color:white;
+
+border-radius:14px;
+
+min-width:220px;
+
+cursor:pointer;
+
+}
+
+.filter-box:focus{
+
+outline:none;
+
+border-color:#ff3b5f;
+
+}
+
+/* ---------- Export Button ---------- */
+
+.table-actions{
+
+display:flex;
+
+justify-content:flex-end;
+
+margin-bottom:20px;
+
+}
+
+.export-btn{
+
+height:50px;
+
+padding:0 24px;
+
+border:none;
+
+border-radius:14px;
+
+background:#2563eb;
+
+color:white;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.export-btn:hover{
+
+background:#1d4ed8;
+
+transform:translateY(-2px);
+
+}
